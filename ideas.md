@@ -8,6 +8,8 @@
     * Imperial Guard
     * Psykers
     * Traitor Marines
+    * Already set wepons like Chansword, Bolter, ect...
+    * Item base class
     * ect...
 ## Subclasses
     * World Eater

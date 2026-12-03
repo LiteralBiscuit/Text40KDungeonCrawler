@@ -1,16 +1,16 @@
 ﻿namespace Game.Core;
-public class Dice
+public class DiceRoller
 {
     private readonly int _seed;
     private readonly Random _random;
-    public List<int> ValidSides { get; private set; } = [4, 6, 8, 10, 12, 20, 100];
+    public static List<int> ValidSides { get; private set; } = [4, 6, 8, 10, 12, 20, 100];
 
-    public Dice()
+    public DiceRoller()
     {
         _seed = new Random().Next();
         _random = new Random(_seed);
     }
-    public Dice(int seed)
+    public DiceRoller(int seed)
     {
         _seed = seed;
         _random = new Random(_seed);
@@ -22,10 +22,12 @@ public class Dice
             throw new ArgumentException("Invalid dice");
         return _random.Next(1, ++sides);
     }
-    public List<int> Roll(int sides, int times)
+    public List<int> Roll(int[] array)
     {
+        int times = array[0];
+        int sides = array[1];
         if (times <= 0)
-            throw new ArgumentException("Can't roll zero times.");
+            throw new ArgumentException("Can't roll zero or negative times.");
         List<int> result = [];
         for (int i = 0; i < times; i++)
         {
