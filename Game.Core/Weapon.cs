@@ -3,8 +3,8 @@
     public class Weapon
     {
         private readonly DiceRoller _diceRoller;
-        public int Range {  get; private set; } //will do something with it later
-        public int[] Damage { get; private set; }
+        public readonly int Range; //will do something with it later
+        public readonly int[] Damage;
         public Weapon(int range, int[] damage, DiceRoller diceRoller)
         {
             if(range < 0) range = 0;
