@@ -4,8 +4,8 @@ namespace Game.Core;
 
 public interface IDiceRoller
 {
-    public int Roll(int sides);
-    public List<int> Roll(DiceExpression expression);
+    int Roll(int sides);
+    List<int> Roll(DiceExpression expression);
 }
 
 public class FakeDiceRoller : IDiceRoller

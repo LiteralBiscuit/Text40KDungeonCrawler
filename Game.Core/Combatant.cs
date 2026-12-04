@@ -41,6 +41,7 @@
 
         public void TakeDamage(int damage)
         {
+            if(damage < 0) damage = 0;
             Hp -= damage - DamageResist;
             if(Hp <= 0) IsAlive = false;
         }
@@ -61,25 +62,32 @@
         public AttackResult Attack(Combatant target)
         {
             AttackResult attackResult = new AttackResult();
+            attackResult.Target = target;
+            attackResult.Attacker = this;
             bool isTargetHit = ToHit(target, out bool isCrit, attackResult);
             attackResult.IsCrit = isCrit;
             attackResult.IsHit = isTargetHit;
+            int damage = CalculateDamage(damage);
+            attackResult.Damage = damage;
+            return attackResult;
+        }
+
+        private int CalculateDamage(bool isCrit, bool isTargetHit)
+        {
             int damage = 0;
             if (isCrit)
             {
                 damage = Weapon.CalculateDamage() + _diceRoller.Roll(Weapon.Damage.Sides) + DamageBonus;
                 target.TakeDamage(damage);
-                attackResult.Damage = damage;
-                return attackResult;
+                return damage;
             }
             if (isTargetHit)
             {
                 damage = Weapon.CalculateDamage() + DamageBonus;
                 target.TakeDamage(damage);
-                attackResult.Damage = damage;
-                return attackResult;
+                return damage;
             }
-            return attackResult;
+            return 0;
         }
     }
 }
