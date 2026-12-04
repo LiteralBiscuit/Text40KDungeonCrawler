@@ -11,7 +11,7 @@
         public int ToHitBonus { get; set; }
         public int Ac { get; set; }
         public Weapon Weapon { get; set; }
-        private readonly DiceRoller _diceRoller;
+        private readonly IDiceRoller _diceRoller;
 
         public Combatant(CombatantArgs combatantArgs)
         {
@@ -67,7 +67,7 @@
             int damage = 0;
             if (isCrit)
             {
-                damage = Weapon.CalculateDamage() + _diceRoller.Roll(Weapon.Damage[1]) + DamageBonus;
+                damage = Weapon.CalculateDamage() + _diceRoller.Roll(Weapon.Damage.Sides) + DamageBonus;
                 target.TakeDamage(damage);
                 attackResult.Damage = damage;
                 return attackResult;

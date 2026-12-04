@@ -9,6 +9,6 @@
         public int ToHitBonus { get; set; }
         public int Ac { get; set; }
         public required Weapon Weapon { get; set; }
-        public required DiceRoller DiceRoller { get; set; }
+        public required IDiceRoller DiceRoller { get; set; }
     }
 }
